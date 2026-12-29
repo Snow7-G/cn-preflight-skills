@@ -1,0 +1,4 @@
+version = 1
+[[package]]
+name = "demo"
+source = { registry = "https://pypi.tuna.tsinghua.edu.cn/simple/" }

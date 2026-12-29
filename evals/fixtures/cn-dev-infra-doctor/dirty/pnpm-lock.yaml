@@ -1,0 +1,4 @@
+lockfileVersion: '9.0'
+packages:
+  'demo@1.0.0':
+    resolution: {tarball: https://user:FAKE_LOCK_SECRET_009@packages.corp/demo-1.0.0.tgz}

@@ -1,0 +1,31 @@
+{
+  "format_version": "1.2",
+  "resource_changes": [
+    {
+      "address": "alicloud_instance.example",
+      "mode": "managed",
+      "type": "alicloud_instance",
+      "name": "example",
+      "provider_name": "registry.terraform.io/aliyun/alicloud",
+      "source_file": "infra/main.tf",
+      "source_line": 32,
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "region": "cn-shenzhen",
+          "instance_type": "ecs.gn6i-c4g1.xlarge",
+          "instance_charge_type": "PostPaid",
+          "tags": {
+            "Owner": "Alice",
+            "Env": "test",
+            "CostCenter": "engineering"
+          },
+          "access_key": "LTAIFIXTURE0000000000"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+dependencies {
+    implementation 'cn.jiguang.sdk:jpush:5.0.0'
+    implementation 'com.umeng.umsdk:common:9.6.0'
+}

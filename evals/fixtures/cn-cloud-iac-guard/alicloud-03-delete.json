@@ -1,0 +1,27 @@
+{
+  "format_version": "1.2",
+  "resource_changes": [
+    {
+      "address": "alicloud_disk.example",
+      "mode": "managed",
+      "type": "alicloud_disk",
+      "name": "example",
+      "provider_name": "registry.terraform.io/aliyun/alicloud",
+      "source_file": "infra/main.tf",
+      "source_line": 12,
+      "change": {
+        "actions": [
+          "delete"
+        ],
+        "before": {
+          "region": "cn-beijing",
+          "size": 100,
+          "category": "cloud_essd",
+          "performance_level": "PL0",
+          "encrypted": true
+        },
+        "after": null
+      }
+    }
+  ]
+}

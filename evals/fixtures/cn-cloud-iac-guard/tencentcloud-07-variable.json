@@ -1,0 +1,24 @@
+{
+  "format_version": "1.2",
+  "resource_changes": [
+    {
+      "address": "tencentcloud_eip.example",
+      "mode": "managed",
+      "type": "tencentcloud_eip",
+      "name": "example",
+      "provider_name": "registry.terraform.io/tencentcloudstack/tencentcloud",
+      "source_file": "infra/main.tf",
+      "source_line": 28,
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "region": "ap-shanghai",
+          "internet_charge_type": "TRAFFIC_POSTPAID_BY_HOUR"
+        }
+      }
+    }
+  ]
+}

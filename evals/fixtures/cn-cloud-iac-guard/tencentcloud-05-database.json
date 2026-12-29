@@ -1,0 +1,39 @@
+{
+  "format_version": "1.2",
+  "resource_changes": [
+    {
+      "address": "tencentcloud_mysql_instance.example",
+      "mode": "managed",
+      "type": "tencentcloud_mysql_instance",
+      "name": "example",
+      "provider_name": "registry.terraform.io/tencentcloudstack/tencentcloud",
+      "source_file": "infra/main.tf",
+      "source_line": 20,
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "region": "ap-guangzhou",
+          "device_type": "GENERAL",
+          "cpu": 2,
+          "mem_size": 4000,
+          "encrypted": true,
+          "settings": [
+            {
+              "note": "FAKE_MASKED_VALUE"
+            }
+          ]
+        },
+        "after_sensitive": {
+          "settings": [
+            {
+              "note": true
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

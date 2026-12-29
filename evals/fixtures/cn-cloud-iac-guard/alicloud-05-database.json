@@ -1,0 +1,31 @@
+{
+  "format_version": "1.2",
+  "resource_changes": [
+    {
+      "address": "alicloud_db_instance.example",
+      "mode": "managed",
+      "type": "alicloud_db_instance",
+      "name": "example",
+      "provider_name": "registry.terraform.io/aliyun/alicloud",
+      "source_file": "infra/main.tf",
+      "source_line": 20,
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "region": "cn-hangzhou",
+          "instance_type": "mysql.n2e.medium.xc",
+          "node_count": 2,
+          "engine": "MySQL",
+          "tde_status": "Enabled",
+          "password": "FAKE_PASSWORD"
+        },
+        "after_sensitive": {
+          "password": true
+        }
+      }
+    }
+  ]
+}

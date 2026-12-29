@@ -1,0 +1,110 @@
+{
+  "terms": [
+    "ICP filing",
+    "SDK disclosure",
+    "blocked CDN",
+    "PIPL preflight",
+    "China launch",
+    "备案号",
+    "SDK 披露",
+    "境外 CDN",
+    "个保预检",
+    "国内上线"
+  ],
+  "exclude": [
+    "legal opinion",
+    "法律意见"
+  ],
+  "cases": [
+    {
+      "lang": "en",
+      "positive": true,
+      "text": "Validate ICP filing markup in this footer."
+    },
+    {
+      "lang": "en",
+      "positive": true,
+      "text": "Build an SDK disclosure table from mobile manifests."
+    },
+    {
+      "lang": "en",
+      "positive": true,
+      "text": "Find a blocked CDN in my Next.js source."
+    },
+    {
+      "lang": "en",
+      "positive": true,
+      "text": "Run a PIPL preflight for our app."
+    },
+    {
+      "lang": "en",
+      "positive": true,
+      "text": "Check China launch readiness of this Vue project."
+    },
+    {
+      "lang": "zh",
+      "positive": true,
+      "text": "我的页面有正确的备案号链接吗？"
+    },
+    {
+      "lang": "zh",
+      "positive": true,
+      "text": "生成 Android 的 SDK 披露清单。"
+    },
+    {
+      "lang": "zh",
+      "positive": true,
+      "text": "排查境外 CDN 引用。"
+    },
+    {
+      "lang": "zh",
+      "positive": true,
+      "text": "对这个 iOS 项目进行个保预检。"
+    },
+    {
+      "lang": "zh",
+      "positive": true,
+      "text": "做一次国内上线检查，列出文件和行号。"
+    },
+    {
+      "lang": "en",
+      "positive": false,
+      "text": "Write a formal legal opinion on China launch obligations."
+    },
+    {
+      "lang": "en",
+      "positive": false,
+      "text": "Test my pip mirror from home."
+    },
+    {
+      "lang": "en",
+      "positive": false,
+      "text": "Report Terraform cost for this change."
+    },
+    {
+      "lang": "en",
+      "positive": false,
+      "text": "Audit lockfile hygiene on this repository."
+    },
+    {
+      "lang": "zh",
+      "positive": false,
+      "text": "出具国内上线的正式法律意见。"
+    },
+    {
+      "lang": "zh",
+      "positive": false,
+      "text": "检查 npm 换源后的地址。"
+    },
+    {
+      "lang": "zh",
+      "positive": false,
+      "text": "为云资源设置云成本门禁。"
+    },
+    {
+      "lang": "zh",
+      "positive": false,
+      "text": "帮我做镜像测速。"
+    }
+  ]
+}

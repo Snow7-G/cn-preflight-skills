@@ -1,0 +1,23 @@
+{
+  "version": "0.1.0",
+  "policy": "Only exact official operator and university endpoints in mirrors may be benchmarked. Apply proposes the first entry unless a configuration-only alternative is listed. Check local policy and trust before use.",
+  "config_only": {"hf": "https://hf-mirror.com/"},
+  "mirrors": {
+    "npm": ["https://registry.npmmirror.com/", "https://registry.npmjs.org/"],
+    "pip": ["https://pypi.tuna.tsinghua.edu.cn/simple/", "https://mirrors.ustc.edu.cn/pypi/simple/", "https://mirrors.aliyun.com/pypi/simple/", "https://mirrors.cloud.tencent.com/pypi/simple/", "https://pypi.org/simple/"],
+    "uv": ["https://pypi.tuna.tsinghua.edu.cn/simple/", "https://mirrors.ustc.edu.cn/pypi/simple/", "https://pypi.org/simple/"],
+    "go": ["https://goproxy.cn/", "https://proxy.golang.org/"],
+    "cargo": ["https://rsproxy.cn/index/config.json", "https://mirrors.tuna.tsinghua.edu.cn/crates.io-index/config.json", "https://index.crates.io/config.json"],
+    "docker": ["https://registry-1.docker.io/v2/", "https://mirror.ccs.tencentyun.com/v2/"],
+    "hf": ["https://huggingface.co/"]
+  },
+  "provenance": {
+    "npm": "npm registry and Alibaba's npmmirror service https://npmmirror.com/ (see https://mirrors.ustc.edu.cn/help/npm.html)",
+    "pip": "PyPI upstream, TUNA https://mirrors.tuna.tsinghua.edu.cn/help/pypi/ and USTC https://mirrors.ustc.edu.cn/help/pypi.html, Alibaba Cloud and Tencent Cloud mirror services",
+    "uv": "Same Simple API as pip. See https://docs.astral.sh/uv/concepts/indexes/",
+    "go": "Go module proxy and Qiniu Cloud https://goproxy.cn/",
+    "cargo": "Official sparse index, ByteDance https://rsproxy.cn/ and TUNA https://mirrors.tuna.tsinghua.edu.cn/help/crates.io-index/",
+    "docker": "Docker Hub and Tencent Cloud (network restrictions may apply). A 401 challenge is not a successful pull.",
+    "hf": "Only the Hugging Face upstream can be probed. Independent https://hf-mirror.com/ is configuration-only. Do not send gated dataset credentials to a mirror."
+  }
+}

@@ -1,0 +1,6 @@
+concurrent-downloads = 3
+
+[[index]]
+name = "primary"
+url = "https://pypi.org/simple/"
+default = true

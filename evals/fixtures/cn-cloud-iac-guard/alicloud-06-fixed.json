@@ -1,0 +1,25 @@
+{
+  "format_version": "1.2",
+  "resource_changes": [
+    {
+      "address": "alicloud_eip_address.example",
+      "mode": "managed",
+      "type": "alicloud_eip_address",
+      "name": "example",
+      "provider_name": "registry.terraform.io/aliyun/alicloud",
+      "source_file": "infra/main.tf",
+      "source_line": 24,
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "region": "cn-shanghai",
+          "internet_charge_type": "PayByBandwidth",
+          "bandwidth": "8"
+        }
+      }
+    }
+  ]
+}

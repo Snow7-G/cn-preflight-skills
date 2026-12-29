@@ -1,0 +1,4 @@
+[build]
+jobs = 4
+[registries.example]
+token = "FAKE_CARGO_SECRET_003"

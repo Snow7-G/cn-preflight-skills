@@ -1,0 +1,29 @@
+{
+  "format_version": "1.2",
+  "resource_changes": [
+    {
+      "address": "alicloud_instance.example",
+      "mode": "managed",
+      "type": "alicloud_instance",
+      "name": "example",
+      "provider_name": "registry.terraform.io/aliyun/alicloud",
+      "source_file": "infra/main.tf",
+      "source_line": 4,
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "region": "cn-hangzhou",
+          "instance_type": "ecs.c6.large",
+          "tags": {
+            "Owner": "Alice",
+            "Env": "test",
+            "CostCenter": "engineering"
+          }
+        }
+      }
+    }
+  ]
+}

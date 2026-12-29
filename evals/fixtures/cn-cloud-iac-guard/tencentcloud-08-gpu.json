@@ -1,0 +1,31 @@
+{
+  "format_version": "1.2",
+  "resource_changes": [
+    {
+      "address": "tencentcloud_instance.example",
+      "mode": "managed",
+      "type": "tencentcloud_instance",
+      "name": "example",
+      "provider_name": "registry.terraform.io/tencentcloudstack/tencentcloud",
+      "source_file": "infra/main.tf",
+      "source_line": 32,
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "region": "ap-guangzhou",
+          "instance_type": "GN7.5XLARGE80",
+          "instance_charge_type": "POSTPAID_BY_HOUR",
+          "tags": {
+            "Owner": "Alice",
+            "Env": "test",
+            "CostCenter": "engineering"
+          },
+          "access_key": "AKIDFAKETEST0000000000"
+        }
+      }
+    }
+  ]
+}

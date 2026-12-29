@@ -1,0 +1,37 @@
+{
+  "format_version": "1.2",
+  "resource_changes": [
+    {
+      "address": "tencentcloud_instance.example",
+      "mode": "managed",
+      "type": "tencentcloud_instance",
+      "name": "example",
+      "provider_name": "registry.terraform.io/tencentcloudstack/tencentcloud",
+      "source_file": "infra/main.tf",
+      "source_line": 8,
+      "change": {
+        "actions": [
+          "update"
+        ],
+        "before": {
+          "region": "ap-guangzhou",
+          "instance_type": "S5.MEDIUM4",
+          "tags": {
+            "Owner": "Alice",
+            "Env": "test",
+            "CostCenter": "engineering"
+          }
+        },
+        "after": {
+          "region": "ap-guangzhou",
+          "instance_type": "S5.LARGE8",
+          "tags": {
+            "Owner": "Alice",
+            "Env": "test",
+            "CostCenter": "engineering"
+          }
+        }
+      }
+    }
+  ]
+}

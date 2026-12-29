@@ -1,0 +1,58 @@
+{
+  "snapshot_date": "2026-12-29",
+  "currency": "CNY",
+  "hours_per_month": 730,
+  "disclaimer": "Offline planning reference. The snapshot date is the catalog compilation date. Published examples use mainland group rates, including Hangzhou examples and community ECS tables, not individually confirmed quotes for every region. Actual availability, tiers, image licenses, extra storage, public IP retention, egress, backups, tax, discounts and commitments require vendor review. Only the indicated base components are priced.",
+  "sources": {
+    "alicloud_instance": ["https://developer.aliyun.com/article/1791960", "https://developer.aliyun.com/article/1803921", "https://developer.aliyun.com/article/1804021"],
+    "alicloud_disk": ["https://help.aliyun.com/zh/ecs/block-storage-devices"],
+    "alicloud_eip_address": ["https://help.aliyun.com/zh/eip/pay-as-you-go/"],
+    "alicloud_db_instance": ["https://help.aliyun.com/zh/rds/apsaradb-rds-for-mysql/cluster-edition-for-apsaradb-rds-for-mysql-supports-cost-effective-instance-types-from-20230912"],
+    "tencentcloud_instance": ["https://buy.cloud.tencent.com/price/cvm"],
+    "tencentcloud_cbs_storage": ["https://buy.cloud.tencent.com/price/cvm"],
+    "tencentcloud_eip": ["https://buy.cloud.tencent.com/price/bandwidth/overview"],
+    "tencentcloud_mysql_instance": ["https://buy.cloud.tencent.com/price/cdb"]
+  },
+  "regions": {
+    "alicloud": ["cn-hangzhou", "cn-shanghai", "cn-beijing", "cn-shenzhen"],
+    "tencentcloud": ["ap-shanghai", "ap-guangzhou", "ap-beijing"]
+  },
+  "prices": {
+    "alicloud_instance": {
+      "unit": "instance_hour",
+      "rates": {"ecs.c6.large": "0.39", "ecs.c9i.large": "0.3873", "ecs.g6.large": "0.50", "ecs.c7.large": "0.362896875", "ecs.g7.large": "0.46575"}
+    },
+    "tencentcloud_instance": {
+      "unit": "instance_hour",
+      "rates": {"S5.MEDIUM4": "0.28", "S5.LARGE8": "0.60", "S5.2XLARGE16": "1.20"}
+    },
+    "alicloud_disk": {
+      "unit": "gib_hour",
+      "rates": {"cloud_essd.PL0": "0.00105", "cloud_essd.PL1": "0.00210"}
+    },
+    "tencentcloud_cbs_storage": {
+      "unit": "gib_hour",
+      "rates": {"CLOUD_PREMIUM": "0.0005", "CLOUD_BSSD": "0.001", "CLOUD_SSD": "0.0014"}
+    },
+    "alicloud_eip_address": {
+      "unit": "mbps_hour",
+      "note": "BGP fixed bandwidth only, first 5 Mbps then incremental. Daily rates of 0.96 and 3.36 divided by 24.",
+      "rates": {"first_5": "0.04", "additional": "0.14"}
+    },
+    "tencentcloud_eip": {
+      "unit": "mbps_hour",
+      "note": "Mainland bandwidth by the hour, first 5 Mbps then incremental.",
+      "rates": {"first_5": "0.063", "additional": "0.25"}
+    },
+    "alicloud_db_instance": {
+      "unit": "node_month",
+      "note": "Yitian MySQL cluster monthly compute per node only. Specify the node count.",
+      "rates": {"mysql.n2e.small.xc": "67", "mysql.n2e.medium.xc": "131", "mysql.n4e.medium.xc": "195"}
+    },
+    "tencentcloud_mysql_instance": {
+      "unit": "instance_month",
+      "note": "General MySQL monthly compute component only. SKU names encode CPU count and memory in MB.",
+      "rates": {"general-1c-2000mb": "204", "general-2c-4000mb": "408", "general-4c-8000mb": "816"}
+    }
+  }
+}

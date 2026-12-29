@@ -1,0 +1,32 @@
+{
+  "format_version": "1.2",
+  "resource_changes": [
+    {
+      "address": "tencentcloud_cbs_storage.example",
+      "mode": "managed",
+      "type": "tencentcloud_cbs_storage",
+      "name": "example",
+      "provider_name": "registry.terraform.io/tencentcloudstack/tencentcloud",
+      "source_file": "infra/main.tf",
+      "source_line": 16,
+      "change": {
+        "actions": [
+          "create",
+          "delete"
+        ],
+        "before": {
+          "region": "ap-shanghai",
+          "storage_size": 100,
+          "storage_type": "CLOUD_PREMIUM",
+          "encrypt": true
+        },
+        "after": {
+          "region": "ap-shanghai",
+          "storage_size": 150,
+          "storage_type": "CLOUD_SSD",
+          "encrypt": false
+        }
+      }
+    }
+  ]
+}

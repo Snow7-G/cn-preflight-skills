@@ -1,0 +1,110 @@
+{
+  "terms": [
+    "Terraform cost",
+    "OpenTofu plan",
+    "Aliyun IAM",
+    "Tencent security group",
+    "IaC budget",
+    "Terraform 成本",
+    "云资源账单预估",
+    "腾讯云安全组",
+    "阿里云权限",
+    "云成本门禁"
+  ],
+  "exclude": [
+    "live billing",
+    "在线账单"
+  ],
+  "cases": [
+    {
+      "lang": "en",
+      "positive": true,
+      "text": "Review Terraform cost changes before merging."
+    },
+    {
+      "lang": "en",
+      "positive": true,
+      "text": "Inspect an OpenTofu plan without cloud credentials."
+    },
+    {
+      "lang": "en",
+      "positive": true,
+      "text": "Does this Aliyun IAM document grant every action?"
+    },
+    {
+      "lang": "en",
+      "positive": true,
+      "text": "Review the Tencent security group in my diff."
+    },
+    {
+      "lang": "en",
+      "positive": true,
+      "text": "Set an IaC budget gate for this PR."
+    },
+    {
+      "lang": "zh",
+      "positive": true,
+      "text": "预估本次 Terraform 成本增量。"
+    },
+    {
+      "lang": "zh",
+      "positive": true,
+      "text": "基于计划文件做云资源账单预估。"
+    },
+    {
+      "lang": "zh",
+      "positive": true,
+      "text": "找出腾讯云安全组暴露的数据库端口。"
+    },
+    {
+      "lang": "zh",
+      "positive": true,
+      "text": "审核这个计划中的阿里云权限。"
+    },
+    {
+      "lang": "zh",
+      "positive": true,
+      "text": "为合并请求设置云成本门禁。"
+    },
+    {
+      "lang": "en",
+      "positive": false,
+      "text": "Use live billing to reconcile Terraform cost with last month's invoice."
+    },
+    {
+      "lang": "en",
+      "positive": false,
+      "text": "Measure mirror latency on my laptop."
+    },
+    {
+      "lang": "en",
+      "positive": false,
+      "text": "Review my Android SDK disclosure."
+    },
+    {
+      "lang": "en",
+      "positive": false,
+      "text": "Fix the npm registry on this workstation."
+    },
+    {
+      "lang": "zh",
+      "positive": false,
+      "text": "查询在线账单，不要预估 Terraform 成本。"
+    },
+    {
+      "lang": "zh",
+      "positive": false,
+      "text": "帮我做开发环境诊断。"
+    },
+    {
+      "lang": "zh",
+      "positive": false,
+      "text": "核对网站备案号是否缺失。"
+    },
+    {
+      "lang": "zh",
+      "positive": false,
+      "text": "查找前端的境外 CDN。"
+    }
+  ]
+}

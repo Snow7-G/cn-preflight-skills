@@ -1,0 +1,250 @@
+{
+  "version": "0.1.0",
+  "updated": "2026-12-29",
+  "scope": "Declared coordinates only. Data notes describe possible processing, not observed behavior. A true flag prioritizes cross-border review of default or hosted deployments. False does not establish domestic residency. Verify vendor documentation, versions, configuration, consent, endpoints and contracts.",
+  "sdks": [
+    {
+      "vendor": "WeChat",
+      "category": "social",
+      "data_collection": "Login identifiers, share targets and payment callbacks, depending on enabled APIs.",
+      "cross_border": false,
+      "packages": [
+        "npm:weixin-js-sdk",
+        "npm:wechat-jssdk",
+        "pypi:wechatpy",
+        "gradle:com.tencent.mm.opensdk:wechat-sdk-android",
+        "pod:WechatOpenSDK"
+      ]
+    },
+    {
+      "vendor": "Alipay",
+      "category": "payments",
+      "data_collection": "Order identifiers, transaction metadata and device fraud signals.",
+      "cross_border": false,
+      "packages": [
+        "npm:alipay-sdk",
+        "pypi:alipay-sdk-python",
+        "gradle:com.alipay.sdk:alipaysdk-android",
+        "pod:AlipaySDK-iOS"
+      ]
+    },
+    {
+      "vendor": "Umeng",
+      "category": "analytics",
+      "data_collection": "App events, device identifiers and session metadata.",
+      "cross_border": false,
+      "packages": [
+        "gradle:com.umeng.umsdk:common",
+        "gradle:com.umeng.umsdk:asms",
+        "pod:UMCommon",
+        "pod:UMDevice"
+      ]
+    },
+    {
+      "vendor": "JPush",
+      "category": "messaging",
+      "data_collection": "Push registration IDs, delivery metrics and device details.",
+      "cross_border": false,
+      "packages": [
+        "gradle:cn.jiguang.sdk:jpush",
+        "pod:JPush",
+        "pypi:jpush"
+      ]
+    },
+    {
+      "vendor": "Tencent Bugly",
+      "category": "crash reporting",
+      "data_collection": "Crash traces, device information and application version.",
+      "cross_border": false,
+      "packages": [
+        "gradle:com.tencent.bugly:crashreport",
+        "pod:Bugly"
+      ]
+    },
+    {
+      "vendor": "Tencent Cloud",
+      "category": "storage",
+      "data_collection": "Object content, names and request metadata. Verify the configured storage region.",
+      "cross_border": false,
+      "packages": [
+        "npm:cos-js-sdk-v5",
+        "npm:cos-nodejs-sdk-v5",
+        "pypi:cos-python-sdk-v5",
+        "gradle:com.qcloud.cos:cos-android",
+        "pod:QCloudCOSXML"
+      ]
+    },
+    {
+      "vendor": "Alibaba Cloud",
+      "category": "storage",
+      "data_collection": "Object content, identifiers and transfer metadata. Verify the configured storage region.",
+      "cross_border": false,
+      "packages": [
+        "npm:ali-oss",
+        "pypi:oss2",
+        "gradle:com.aliyun.dpa:oss-android-sdk",
+        "pod:AliyunOSSiOS"
+      ]
+    },
+    {
+      "vendor": "AMap",
+      "category": "mapping",
+      "data_collection": "Coordinates, location queries and device metadata when enabled.",
+      "cross_border": false,
+      "packages": [
+        "npm:@amap/amap-jsapi-loader",
+        "gradle:com.amap.api:location",
+        "gradle:com.amap.api:3dmap",
+        "pod:AMapLocation",
+        "pod:AMap3DMap"
+      ]
+    },
+    {
+      "vendor": "Baidu Maps",
+      "category": "mapping",
+      "data_collection": "Coordinates, search terms and device signals when enabled.",
+      "cross_border": false,
+      "packages": [
+        "npm:vue-baidu-map",
+        "gradle:com.baidu.lbsyun:BaiduMapSDK_Map",
+        "gradle:com.baidu.lbsyun:BaiduMapSDK_Location",
+        "pod:BaiduMapKit"
+      ]
+    },
+    {
+      "vendor": "Qiniu",
+      "category": "storage",
+      "data_collection": "Uploaded content, object metadata and request logs.",
+      "cross_border": false,
+      "packages": [
+        "npm:qiniu-js",
+        "npm:qiniu",
+        "pypi:qiniu",
+        "gradle:com.qiniu:qiniu-android-sdk",
+        "pod:Qiniu"
+      ]
+    },
+    {
+      "vendor": "Sentry",
+      "category": "error monitoring",
+      "data_collection": "Exception payloads, stack traces, breadcrumbs and optional user context.",
+      "cross_border": true,
+      "packages": [
+        "npm:@sentry/browser",
+        "npm:@sentry/react",
+        "npm:@sentry/nextjs",
+        "npm:@sentry/node",
+        "pypi:sentry-sdk",
+        "gradle:io.sentry:sentry-android",
+        "pod:Sentry",
+        "swift:getsentry/sentry-cocoa"
+      ]
+    },
+    {
+      "vendor": "Google Analytics",
+      "category": "analytics",
+      "data_collection": "Page views, client identifiers, referrers and event parameters.",
+      "cross_border": true,
+      "packages": [
+        "npm:react-ga4",
+        "npm:react-ga",
+        "npm:@google-analytics/data",
+        "pypi:google-analytics-data",
+        "pod:GoogleAnalytics"
+      ]
+    },
+    {
+      "vendor": "Google Firebase",
+      "category": "app platform",
+      "data_collection": "Installation identifiers, events, messaging tokens or crash details, depending on modules.",
+      "cross_border": true,
+      "packages": [
+        "npm:firebase",
+        "pypi:firebase-admin",
+        "gradle:com.google.firebase:firebase-analytics",
+        "gradle:com.google.firebase:firebase-messaging",
+        "gradle:com.google.firebase:firebase-crashlytics",
+        "pod:Firebase",
+        "pod:FirebaseAnalytics",
+        "pod:FirebaseCrashlytics",
+        "swift:firebase/firebase-ios-sdk"
+      ]
+    },
+    {
+      "vendor": "Mixpanel",
+      "category": "analytics",
+      "data_collection": "Distinct identifiers, event properties and optional profile attributes.",
+      "cross_border": true,
+      "packages": [
+        "npm:mixpanel-browser",
+        "npm:mixpanel",
+        "pypi:mixpanel",
+        "gradle:com.mixpanel.android:mixpanel-android",
+        "pod:Mixpanel",
+        "swift:mixpanel/mixpanel-swift"
+      ]
+    },
+    {
+      "vendor": "PostHog",
+      "category": "analytics",
+      "data_collection": "Events, device metadata and optional session replay.",
+      "cross_border": true,
+      "packages": [
+        "npm:posthog-js",
+        "npm:posthog-node",
+        "pypi:posthog",
+        "gradle:com.posthog:posthog-android",
+        "pod:PostHog",
+        "swift:posthog/posthog-ios"
+      ]
+    },
+    {
+      "vendor": "Stripe",
+      "category": "payments",
+      "data_collection": "Payment method tokens, billing information and device risk indicators.",
+      "cross_border": true,
+      "packages": [
+        "npm:@stripe/stripe-js",
+        "npm:stripe",
+        "pypi:stripe",
+        "gradle:com.stripe:stripe-android",
+        "pod:Stripe",
+        "swift:stripe/stripe-ios"
+      ]
+    },
+    {
+      "vendor": "ByteDance / Volcengine",
+      "category": "cloud services",
+      "data_collection": "API request parameters, service identifiers and usage metadata.",
+      "cross_border": false,
+      "packages": [
+        "npm:@volcengine/openapi",
+        "pypi:volcengine",
+        "pypi:volcengine-python-sdk"
+      ]
+    },
+    {
+      "vendor": "ByteDance / Volcengine",
+      "category": "real-time communication",
+      "data_collection": "Room identifiers, audio or video streams and network diagnostics.",
+      "cross_border": false,
+      "packages": [
+        "npm:@volcengine/rtc",
+        "gradle:com.volcengine:VolcEngineRTC",
+        "pod:VolcEngineRTC"
+      ]
+    }
+  ],
+  "telemetry_domains": [
+    "sentry.io",
+    "posthog.com",
+    "mixpanel.com",
+    "google-analytics.com",
+    "app-measurement.com",
+    "firebaseio.com",
+    "segment.io",
+    "amplitude.com",
+    "api.rollbar.com",
+    "bugsnag.com"
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "terms": [
+    "npm registry",
+    "pip mirror",
+    "mirror latency",
+    "lockfile hygiene",
+    "GOPROXY",
+    "npm 换源",
+    "pip 镜像",
+    "镜像测速",
+    "锁文件污染",
+    "开发环境诊断"
+  ],
+  "exclude": [
+    "DNS outage",
+    "DNS 故障"
+  ],
+  "cases": [
+    {
+      "lang": "en",
+      "positive": true,
+      "text": "Check my npm registry before changing networks."
+    },
+    {
+      "lang": "en",
+      "positive": true,
+      "text": "Is a faster pip mirror available for my laptop?"
+    },
+    {
+      "lang": "en",
+      "positive": true,
+      "text": "Compare mirror latency from this machine."
+    },
+    {
+      "lang": "en",
+      "positive": true,
+      "text": "Run a lockfile hygiene review before I open a PR."
+    },
+    {
+      "lang": "en",
+      "positive": true,
+      "text": "Show me the active GOPROXY without changing it."
+    },
+    {
+      "lang": "zh",
+      "positive": true,
+      "text": "帮我预览 npm 换源，保留备份。"
+    },
+    {
+      "lang": "zh",
+      "positive": true,
+      "text": "排查 pip 镜像安装超时。"
+    },
+    {
+      "lang": "zh",
+      "positive": true,
+      "text": "国内镜像测速后给我一个排名。"
+    },
+    {
+      "lang": "zh",
+      "positive": true,
+      "text": "合并前排查锁文件污染。"
+    },
+    {
+      "lang": "zh",
+      "positive": true,
+      "text": "做一次开发环境诊断，别显示令牌。"
+    },
+    {
+      "lang": "en",
+      "positive": false,
+      "text": "Investigate a DNS outage affecting my npm registry."
+    },
+    {
+      "lang": "en",
+      "positive": false,
+      "text": "Estimate Terraform cost in Shanghai."
+    },
+    {
+      "lang": "en",
+      "positive": false,
+      "text": "Check the footer for an ICP filing."
+    },
+    {
+      "lang": "en",
+      "positive": false,
+      "text": "Review this Tencent security group for open ports."
+    },
+    {
+      "lang": "zh",
+      "positive": false,
+      "text": "公司 DNS 故障导致 pip 镜像打不开，修复 DNS。"
+    },
+    {
+      "lang": "zh",
+      "positive": false,
+      "text": "计算这份 Terraform 成本。"
+    },
+    {
+      "lang": "zh",
+      "positive": false,
+      "text": "上线前查下备案号。"
+    },
+    {
+      "lang": "zh",
+      "positive": false,
+      "text": "审查阿里云权限是否过宽。"
+    }
+  ]
+}

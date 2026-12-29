@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plist version="1.0"><dict>
+  <key>NSLocationWhenInUseUsageDescription</key>
+  <string>Find nearby stores.</string>
+  <key>AnalyticsEndpoint</key>
+  <string>https://sample.ingest.sentry.io</string>
+</dict></plist>

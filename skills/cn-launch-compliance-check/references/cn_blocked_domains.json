@@ -1,0 +1,103 @@
+{
+  "version": "0.1.0",
+  "updated": "2026-12-29",
+  "scope": "Mainland China planning heuristics. BLOCKED indicates a high-risk dependency and DEGRADED indicates a reliability warning. Neither is an observed live measurement or a universal statement about every network. Verify on target carriers. Check licenses, privacy and hosting terms before replacing a service.",
+  "domains": {
+    "fonts.googleapis.com": {
+      "severity": "BLOCKED",
+      "replacement": "Self-host licensed font CSS with local fallbacks."
+    },
+    "fonts.gstatic.com": {
+      "severity": "BLOCKED",
+      "replacement": "Serve licensed WOFF2 files from your own origin."
+    },
+    "cdn.jsdelivr.net": {
+      "severity": "DEGRADED",
+      "replacement": "Bundle pinned packages or use a reviewed domestic CDN."
+    },
+    "unpkg.com": {
+      "severity": "DEGRADED",
+      "replacement": "Pin the package and serve the built assets locally."
+    },
+    "cdnjs.cloudflare.com": {
+      "severity": "DEGRADED",
+      "replacement": "Bundle audited assets or use an approved mainland CDN."
+    },
+    "www.googletagmanager.com": {
+      "severity": "BLOCKED",
+      "replacement": "Remove the remote loader or use a reviewed domestic analytics integration."
+    },
+    "google-analytics.com": {
+      "severity": "BLOCKED",
+      "replacement": "Use consent-aware first-party analytics or a reviewed domestic provider."
+    },
+    "www.google.com/recaptcha": {
+      "severity": "BLOCKED",
+      "replacement": "Offer a locally reachable challenge such as Tencent Captcha."
+    },
+    "www.gstatic.com/recaptcha": {
+      "severity": "BLOCKED",
+      "replacement": "Replace the challenge loader and provide an accessible fallback."
+    },
+    "ajax.googleapis.com": {
+      "severity": "BLOCKED",
+      "replacement": "Bundle the required JavaScript package locally."
+    },
+    "gravatar.com": {
+      "severity": "DEGRADED",
+      "replacement": "Use local avatars or a first-party placeholder."
+    },
+    "platform.twitter.com": {
+      "severity": "BLOCKED",
+      "replacement": "Replace embeds with a local preview and optional link."
+    },
+    "connect.facebook.net": {
+      "severity": "BLOCKED",
+      "replacement": "Remove required social widgets and offer an alternative login."
+    },
+    "s3.amazonaws.com": {
+      "severity": "DEGRADED",
+      "replacement": "Check data residency and evaluate a regional OSS or COS bucket."
+    },
+    "maps.googleapis.com": {
+      "severity": "BLOCKED",
+      "replacement": "Evaluate a licensed AMap or Baidu Maps integration."
+    },
+    "accounts.google.com": {
+      "severity": "BLOCKED",
+      "replacement": "Provide a locally reachable sign-in method."
+    },
+    "www.youtube.com": {
+      "severity": "BLOCKED",
+      "replacement": "Offer an authorized local video or textual fallback."
+    },
+    "www.youtube-nocookie.com": {
+      "severity": "BLOCKED",
+      "replacement": "Serve a licensed video from a reviewed local origin."
+    },
+    "i.ytimg.com": {
+      "severity": "BLOCKED",
+      "replacement": "Host a licensed thumbnail locally."
+    },
+    "firebasestorage.googleapis.com": {
+      "severity": "BLOCKED",
+      "replacement": "Move authorized static content to a reviewed regional storage service."
+    },
+    "firebaseio.com": {
+      "severity": "BLOCKED",
+      "replacement": "Evaluate a region-appropriate database backend."
+    },
+    "raw.githubusercontent.com": {
+      "severity": "DEGRADED",
+      "replacement": "Vendor the pinned, licensed asset during your build."
+    },
+    "code.jquery.com": {
+      "severity": "DEGRADED",
+      "replacement": "Bundle a pinned JavaScript dependency instead of a remote loader."
+    },
+    "use.typekit.net": {
+      "severity": "DEGRADED",
+      "replacement": "Use locally licensed fonts and system fallbacks."
+    }
+  }
+}

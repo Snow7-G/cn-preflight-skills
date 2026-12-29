@@ -1,0 +1,4 @@
+lockfileVersion: '9.0'
+packages:
+  'demo@1.0.0':
+    resolution: {tarball: https://registry.npmjs.org/demo/-/demo-1.0.0.tgz}
