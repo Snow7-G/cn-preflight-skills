@@ -2,7 +2,7 @@
 
 **PASS**
 
-Started 2026-12-29T03:55:04+00:00 · Finished 2026-12-29T03:55:06+00:00
+Started 2026-12-29T03:58:58+00:00 · Finished 2026-12-29T03:59:01+00:00
 
 Executor CPython 3.9.6 · Offline fixtures and loopback HTTP
 
@@ -39,7 +39,7 @@ Recall counts seeded detections, including SDK inventory entries. False-positive
 Run `python3 -m unittest discover -s tests -v` and `python3 evals/run_eval.py --strict` at the repository root.
 The validator checks this suite's YAML subset and emitted SARIF fields. No live model routing, external schema service, cloud billing, carrier reachability or legal status was tested.
 
-Source SHA-256 excluding this generated report and caches — `0be6bb1a6d5fe441870fbe1c9e3f7a2c5e599e48c42e44c08d9fc7ce50a3c348`
+Source SHA-256 excluding this generated report and caches — `42a19f6dcc83f310c255a51a6c7fddaccfe6c389e1b1d007cc38f3ab00b7990e`
 
 <details><summary>File inventory (84 files)</summary>
 
