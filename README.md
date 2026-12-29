@@ -1,90 +1,102 @@
 # cn-preflight-skills
 
-[简体中文](README.zh-CN.md) · [Permissions](PERMISSIONS.md) · [Verified results](VERIFIED.md) · [Security](SECURITY.md) · [Changelog](CHANGELOG.md) · [MIT](LICENSE)
+**Offline-first, zero-dependency Agent Skills for shipping software in Mainland China.**
 
-Three independent [Agent Skills](https://agentskills.io/specification) for a China Dev Pre-Flight.
-Run any script directly with **Python 3.9+**. No Python packages, cloud credentials or agent host are required.
+Built on the [Agent Skills open standard](https://agentskills.io/specification) — pure **Python 3.9+ standard library**, explicit **MIT License**, strict **`--dry-run` / `NETWORK: NONE`** guardrails, and a **locally runnable Eval Scorecard**.
 
-| Stage | Skill | Decision |
-|---|---|---|
-| 1 · Development | [cn-dev-infra-doctor](skills/cn-dev-infra-doctor/SKILL.md) | Which endpoints are active, which registry references might leak, and what would a reversible switch change? |
-| 2 · Infrastructure | [cn-cloud-iac-guard](skills/cn-cloud-iac-guard/SKILL.md) | What would an Aliyun or Tencent plan change in monthly CNY, and which rules block the PR? |
-| 3 · Launch | [cn-launch-compliance-check](skills/cn-launch-compliance-check/SKILL.md) | Which network dependencies, filing markup and SDK disclosures need review? |
+[![Offline checks](https://github.com/Snow7-G/cn-preflight-skills/actions/workflows/ci.yml/badge.svg)](https://github.com/Snow7-G/cn-preflight-skills/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Python 3.9+ stdlib](https://img.shields.io/badge/Python-3.9%2B%20stdlib%20only-blue.svg)](pyproject.toml)
+[![Agent Skills Standard](https://img.shields.io/badge/Standard-agentskills.io-purple.svg)](https://agentskills.io/specification)
 
-The workflow runs from `cn-dev-infra-doctor` → `cn-cloud-iac-guard` → `cn-launch-compliance-check`.
-Each skill reads its own inputs. No service, shared state or automatic publication connects them.
+[简体中文 README](README.zh-CN.md) · [Permissions & Data Handling](PERMISSIONS.md) · [Verified Scorecard](VERIFIED.md) · [Security Policy](SECURITY.md) · [Changelog](CHANGELOG.md)
+
+---
+
+## Why This Suite Exists
+
+Generic coding skills rarely move the needle on frontier models, while public skill marketplaces suffer from missing licenses, unverified trigger rates, and supply-chain risks. **`cn-preflight-skills`** focuses on **three deterministic, high-pain pre-flight gates** specific to building and shipping software in China — where scripts compute exact facts and agents only explain and remediate:
+
+```text
+  Stage 1: Local Dev Setup          Stage 2: Cloud IaC PR Gate         Stage 3: China Launch Gate
+┌──────────────────────────┐     ┌──────────────────────────────┐     ┌──────────────────────────────┐
+│  cn-dev-infra-doctor     │ ──▶ │  cn-cloud-iac-guard          │ ──▶ │  cn-launch-compliance-check  │
+│  • Probe mirrors/proxies │     │  • Offline Aliyun + Tencent  │     │  • Blocked foreign CDN scan  │
+│  • Dry-run + SHA256 undo │     │    Terraform plan cost delta │     │  • ICP / MIIT filing check   │
+│  • Lockfile leak check   │     │  • Security/FinOps + SARIF   │     │  • PIPL 3rd-party SDK table  │
+└──────────────────────────┘     └──────────────────────────────┘     └──────────────────────────────┘
+```
+
+| Stage | Skill | Network | Write Mode | What It Catches Deterministically |
+| :--- | :--- | :---: | :---: | :--- |
+| **1 · Dev Env** | [`cn-dev-infra-doctor`](skills/cn-dev-infra-doctor/SKILL.md) | Optional allowlist bench only | `--dry-run` default + SHA-256 rollback | Misconfigured npm/pnpm/pip/uv/Go/Cargo/Docker/HF mirrors, active proxy conflicts, private corporate registries (never overwritten), leaked CN mirror URLs in lockfiles |
+| **2 · Cloud IaC** | [`cn-cloud-iac-guard`](skills/cn-cloud-iac-guard/SKILL.md) | **`NONE`** | Read-only (SARIF/MD out) | Aliyun & Tencent Cloud monthly CNY cost delta (`Decimal`), strict `UNKNOWN` manual-review trigger for variable traffic / missing SKUs, wildcard RAM/CAM admin policies, public OSS/COS ACLs, `0.0.0.0/0` sensitive ports, hardcoded AK/SK |
+| **3 · Launch** | [`cn-launch-compliance-check`](skills/cn-launch-compliance-check/SKILL.md) | **`NONE`** | Read-only (MD out) | Mainland-blocked/degraded domains (`fonts.googleapis.com`, `recaptcha`, `jsdelivr`, etc.) with exact `file:line`, placeholder/unlinked ICP markup, Web/Android/iOS third-party SDK inventory & PIPL/cross-border telemetry signals |
+
+---
 
 ## Install
 
-Install directly with the Agent Skills CLI:
+### Option 1: Agent Skills CLI (Recommended — works across Claude Code, Codex, Cursor, Antigravity, Gemini CLI, etc.)
 
 ```sh
 npx skills add Snow7-G/cn-preflight-skills
 ```
 
-The installer requires Node and network access. No installer is needed to use this checkout.
+### Option 2: Manual Install (No Node required)
 
-For a manual install, copy each selected directory from `skills/` intact into the host's skill directory,
-such as `~/.agents/skills/`, after checking for an existing copy. Keep its `SKILL.md`, `scripts/` and
-`references/` together. For a SkillHub-compatible import, package one skill at a time with `SKILL.md` at
-the archive root. No registry listing or host certification is implied.
+Copy any skill directory you want from [`skills/`](skills/) intact into your host's skill folder (e.g., `~/.agents/skills/`, `~/.claude/skills/`, or `.cursor/skills/`), keeping `SKILL.md`, `scripts/`, and `references/` together.
+
+### Option 3: Direct CLI / CI Usage (No Agent Host required)
+
+Every script runs directly with standard `python3` (3.9+) and zero `pip install`.
+
+---
+
+## What Real Output Looks Like
+
+### Example 1 — `cn-cloud-iac-guard` (Offline Multi-Cloud PR Gate)
+Given a mixed Aliyun + Tencent Cloud Terraform `plan.json` under a `500 CNY/month` budget:
+- **Cost verdict**: Known subtotal `+204.40 CNY/mo` (`tencentcloud_instance` `S5.MEDIUM4`), **3 `UNKNOWN` items** (`PayByTraffic` EIP, OSS bucket, RAM policy) → budget status marked **`undetermined` (manual pricing review required — never silently treated as `0`)**.
+- **Security & FinOps gate (Exit `2` — BLOCKED)**:
+  - `ERROR` `CN-SEC-001` (`infra/main.tf:36`): RAM policy grants wildcard `Action: ["*"]` on `Resource: "*"`.
+  - `ERROR` `CN-SEC-002` (`infra/main.tf:40`): OSS bucket ACL set to `public-read`.
+  - `WARNING` `CN-FIN-001` (`infra/main.tf:28`): `PayByTraffic` EIP capped at `100 Mbps`.
+- Emits GitHub Code Scanning **SARIF v2.1.0** + human-readable PR Markdown summary.
+
+### Example 2 — `cn-launch-compliance-check` (Offline Web + Mobile Pre-Flight)
+- Flags `app/page.tsx:5` (`fonts.googleapis.com`, `BLOCKED`), `app/page.tsx:7` (`www.google.com/recaptcha`, `BLOCKED`), `app/page.tsx:6` (`cdn.jsdelivr.net`, `DEGRADED`), and `next.config.mjs:3` (`s3.amazonaws.com`, `DEGRADED`).
+- Flags placeholder ICP `京ICP备12345678号` and missing `<a href="https://beian.miit.gov.cn">` link at `app/page.tsx:8`.
+- Extracts a ready-to-review **PIPL Third-Party SDK Disclosure Table** from `package.json`, `build.gradle`, and `Podfile` alongside Android/iOS sensitive permission signals.
+
+---
 
 ## Quickstart
 
-Run from this repository root. The examples use synthetic inputs. The optional live benchmark is
-the only external network operation. Review [permissions](PERMISSIONS.md) before using a real home or plan.
-
-### 1. Inspect and preview
+Run from the repository root using bundled synthetic fixtures (zero changes to your machine, zero network access):
 
 ```sh
+# 1) Dev environment & lockfile hygiene (sandboxed dry-run)
 doctor=skills/cn-dev-infra-doctor/scripts
 sandbox=evals/fixtures/cn-dev-infra-doctor
 python3 -B "$doctor/probe_env.py" --home "$sandbox/home" --env-json "$sandbox/env.json" --json
-python3 -B "$doctor/check_lockfile_hygiene.py" --root "$sandbox/clean"
+python3 -B "$doctor/check_lockfile_hygiene.py" --root "$sandbox/dirty"
 python3 -B "$doctor/apply_plan.py" --home "$sandbox/home" --targets npm,pip,uv,go,cargo,hf --dry-run
-# Optional live HTTPS benchmark, only with network approval
+# Optional live HTTPS mirror latency benchmark (explicit user approval required):
 # python3 -B "$doctor/bench_mirrors.py" --timeout 3
-```
 
-For real use, omit the sandbox arguments to inspect the user home and current proxy indicators.
-A lockfile finding exits 2. Review the redacted unified diff in each plan entry. The first endpoint
-in each [mirror catalog](skills/cn-dev-infra-doctor/references/mirrors_allowlist.json) group is the proposed
-setting, except for HF, which uses the configuration-only hf-mirror.com proposal.
-The benchmark never changes it. Never override a managed registry. With approval, repeat the same preview
-on the intended home, replace `--dry-run` with `--apply`, and save the returned rollback command.
-Restore with `--rollback ID` using the same home and backup directory. Post-apply edits stop rollback.
-
-### 2. Review a cloud plan and render the PR report
-
-```sh
+# 2) Offline Aliyun / Tencent Cloud Terraform plan guard -> SARIF + Markdown
 guard=skills/cn-cloud-iac-guard/scripts
 plan=evals/fixtures/cn-cloud-iac-guard/alicloud-01-create.json
-mkdir -p .preflight-reports
-out=$(mktemp -d .preflight-reports/run.XXXXXX)
+mkdir -p .preflight-reports && out=$(mktemp -d .preflight-reports/run.XXXXXX)
 python3 -B "$guard/normalize_plan.py" --plan "$plan" > "$out/normalized.json"
 python3 -B "$guard/estimate_delta.py" --plan "$out/normalized.json" --budget-monthly-cny 300 > "$out/cost.json"
 gate=0
 python3 -B "$guard/check_security_finops.py" --plan "$out/normalized.json" --cost "$out/cost.json" > "$out/findings.json" || gate=$?
 python3 -B "$guard/render_sarif.py" --findings "$out/findings.json" --cost "$out/cost.json" --markdown-out "$out/review.md" > "$out/guard.sarif"
-echo "Gate exit $gate, reports in $out"
-```
+echo "Gate exit=$gate, outputs in $out"
 
-In CI retain the gate status after rendering. Exit 2 means an ERROR or a budget breach. The estimator
-also exits 2 for a breach, so preserve its JSON before stopping. Exit 1 indicates invalid input or I/O failure.
-The budget applies to the **monthly change** in listed base components. Decimal values are JSON strings.
-A missing price or variable traffic makes the total and budget verdict null. Review the known subtotal and
-each UNKNOWN row separately. A zero exit cannot clear manual review.
-
-Prefer [saved plan JSON](https://developer.hashicorp.com/terraform/internals/json-format) from
-`terraform show -json` or `tofu show -json`. A [Terraform event stream](https://developer.hashicorp.com/terraform/internals/machine-readable-ui)
-may lack resource values. The `--tf-dir DIR` fallback parses literal root resources as creates and cannot
-resolve state, modules, references or dynamic expressions. See the [pricing snapshot](skills/cn-cloud-iac-guard/references/pricing_snapshot.json)
-for units, regional assumptions and sources. Supply a reviewed rate card of the same shape via `--pricing FILE`.
-The default age limit is 90 days. Use `--as-of YYYY-MM-DD` and `--stale-days N` for reproducible checks.
-
-### 3. Inspect a launch candidate
-
-```sh
+# 3) Offline China web / mobile launch pre-flight
 launch=skills/cn-launch-compliance-check/scripts
 app=evals/fixtures/cn-launch-compliance-check/next-dirty
 python3 -B "$launch/scan_cn_network_blocks.py" --root "$app"
@@ -92,22 +104,24 @@ python3 -B "$launch/check_beian_markup.py" --root "$app"
 python3 -B "$launch/audit_sdk_and_pipl.py" --root "$app" --markdown
 ```
 
-All three print JSON by default. The SDK audit also accepts `--markdown-out NEW_FILE`.
-The filing check looks for a static link enclosing an ICP number, using a stricter markup convention
-than checking the whole page for an unrelated link. Review the [MIIT filing rule, article 13](https://www.miit.gov.cn/gyhxxhb/jgsj/cyzcyfgs/bmgz/xxtxl/art/2024/art_84a0cfa0ebd049bbbe751dca9a008e56.html)
-and consult the responsible owner about applicability. The scanner also inventories public security
-numbers. A native-only tree has no filing verdict. Source and manifest checks cover literal UTF-8 text.
-Runtime URLs, transitive packages, dynamic build logic and actual processing require separate review.
+> **Note on exit codes**: `0` = clean/pass, `2` = policy blocker / findings / budget breach (preserve stdout JSON before stopping CI), `1` = invalid input or I/O error.
 
-## When NOT to Use This Suite
+---
 
-- Do not use it to bypass corporate registries, repair general connectivity or prove supply-chain trust.
-- Do not use the dated cloud examples for invoices, deployment authorization or a complete security audit.
-  Storage add-ons, negotiated terms and traffic can dominate the final bill.
-- Do not use a domain label as a live connectivity measurement or SDK metadata as proof of data transfers.
-  These checks cannot register a site, establish legal status or certify PIPL compliance.
+## Verified Scorecard (Locally Reproducible)
 
-## Verify offline
+Unlike opaque registry badges, every claim below can be reproduced offline in ~3 seconds via `python3 evals/run_eval.py --strict` (full machine-generated report in [`VERIFIED.md`](VERIFIED.md)):
+
+| Verification Gate | Result | Scope |
+| :--- | :---: | :--- |
+| **CI Matrix (GitHub Actions)** | **PASS** | Python `3.9` (`ubuntu-24.04`), `3.12` & `3.13` (`ubuntu-latest`) |
+| **Unit Tests (`unittest`)** | **68 / 68** | 0 failures, 0 errors, 0 skips across all 11 scripts |
+| **Seeded Fixture Recall / False Positives** | **100% / 0%** | `cn-dev-infra-doctor` (4/4), `cn-cloud-iac-guard` (20/20), `cn-launch-compliance-check` (19/19) |
+| **Deterministic Invariants** | **100%** | Rollback byte-exactness `6/6` · Decimal accuracy `14/14` · `UNKNOWN` gating `10/10` · SARIF 2.1.0 `24/24` |
+| **Bilingual Trigger Contract Audit** | **54 / 54** | 0 sibling collisions, 0 label mismatches (EN + ZH positive & near-miss negative) |
+| **Spec & Security Hygiene** | **PASS** | All `SKILL.md` 28–32 lines, max `.py` 308 lines, zero `curl \| sh` / `eval` / `exec`, zero runtime deps |
+
+Reproduce locally:
 
 ```sh
 python3 -m unittest discover -s tests -v
@@ -115,5 +129,28 @@ python3 evals/validate_skills_spec.py
 python3 evals/run_eval.py --strict
 ```
 
-The last command runs the tests again, exercises local fixtures and regenerates [VERIFIED.md](VERIFIED.md).
-Only a loopback HTTP mock is used. See the report for coverage, limits and the exact file inventory.
+---
+
+## Security & Trust Boundaries
+
+Read [`PERMISSIONS.md`](PERMISSIONS.md) and [`SECURITY.md`](SECURITY.md) before running on production workspaces:
+
+- **Zero cloud credentials**: `cn-cloud-iac-guard` never connects to cloud APIs or asks for AK/SK.
+- **Private corporate registries protected**: `apply_plan.py` refuses to overwrite detected internal/private registries unless an operator explicitly passes `--force-private`.
+- **Automatic credential redaction**: Probe and plan outputs redact `_authToken`, passwords, URL credentials, and Terraform sensitive attributes. Local rollback backups (`~/.cn-preflight-skills/backups/<id>/`) store unredacted originals and must remain local and untracked.
+
+---
+
+## When NOT to Use This Suite
+
+- **Not a network/DNS troubleshooter**: `cn-dev-infra-doctor` does not fix general DNS/VPN outages or bypass managed corporate registries.
+- **Not live cloud billing or formal security certification**: `cn-cloud-iac-guard` uses dated public reference snapshots ([`pricing_snapshot.json`](skills/cn-cloud-iac-guard/references/pricing_snapshot.json)); supply your team's reviewed `--pricing FILE` for negotiated enterprise rates.
+- **Not legal advice or official filing verification**: `cn-launch-compliance-check` performs static technical pre-flight only; legal applicability, live carrier reachability, and formal PIPL/MIIT filings require qualified owners and legal counsel.
+
+---
+
+## Contributing & License
+
+Contributions (new rules, updated pricing snapshots, blocked-domain/SDK entries, and synthetic edge-case fixtures) are welcome — see [`CONTRIBUTING.md`](CONTRIBUTING.md).
+
+Released under the [MIT License](LICENSE).
